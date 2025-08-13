@@ -1,0 +1,86 @@
+<div class="printing-page">
+    <h1>SRM Student Printing Request</h1>
+
+    <!-- Show PDF sections dynamically -->
+    <div *ngFor="let req of requests; let i = index" class="pdf-section">
+        <h3>Print Job #{{ i + 1 }}</h3>
+        <div class="form-group">
+            <div class="upload-container">
+                <h2>Upload PDF or Image</h2>
+                <input type="file" (change)="onFileSelected($event, i)" accept="image/*,.pdf" [disabled]="isLoading" />
+                <p *ngIf="req.uploadResponse" class="response-message">{{ req.uploadResponse }}</p>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" [(ngModel)]="req.studentName" name="studentName{{i}}" required />
+        </div>
+
+        <div class="form-group">
+            <label>Contact No: (+91)</label>
+            <input type="text" [(ngModel)]="req.contact" name="contact{{i}}" required />
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" [(ngModel)]="req.email" name="email{{i}}" required />
+        </div>
+
+        <div class="form-group">
+            <label>Paper Size:</label>
+            <select [(ngModel)]="req.paperType" name="paperType{{i}}" required>
+                <option value="A4">A4</option>
+                <option value="A5">A5</option>
+                <option value="Letter">Letter</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Page Format:</label>
+            <label><input type="radio" [(ngModel)]="req.pageFormat" value="Single" name="pageFormat{{i}}">
+                Single</label>
+            <label><input type="radio" [(ngModel)]="req.pageFormat" value="Double" name="pageFormat{{i}}">
+                Double</label>
+        </div>
+
+        <div class="form-group">
+            <label>Pages:</label>
+            <select [(ngModel)]="req.numPages" name="numPages{{i}}" required>
+                <option value="All">All</option>
+                <option value="Customised">Customised</option>
+            </select>
+            <input *ngIf="req.numPages === 'Customised'" type="text" placeholder="e.g. 1-5, 8, 11-13"
+                [(ngModel)]="req.egPages" name="egPages{{i}}" />
+        </div>
+
+        <div class="form-group">
+            <label>Number of Copies:</label>
+            <input type="number" [(ngModel)]="req.numCopies" name="numCopies{{i}}" required />
+        </div>
+
+        <div class="form-group">
+            <label>Colour:</label>
+            <select [(ngModel)]="req.color" name="color{{i}}" required>
+                <option value="Black & White">Black & White</option>
+                <option value="Color">Color
+            </select>
+        </div>
+
+        <p><strong>Pages for this file:</strong> {{ req.totalPages }}</p>
+        <hr>
+    </div>
+
+    <button (click)="addNewPrint(true)">+ Next Print</button>
+
+    <div class="summary-box">
+        <h3>Summary</h3>
+        <p>Total Pages: {{ getTotalPages() }}</p>
+        <p>Total Amount: ₹{{ getTotalAmount() }}</p>
+        <label>Transaction ID:</label>
+        <input type="text" [(ngModel)]="transactionId" placeholder="Enter Transaction ID" />
+        <p>Your UPI: <strong>{{ upiId }}</strong></p>
+    </div>
+
+    <button (click)="submitAll()">Submit All Requests</button>
+</div>

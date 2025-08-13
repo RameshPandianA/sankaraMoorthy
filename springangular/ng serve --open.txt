@@ -1,0 +1,22 @@
+ng serve --open
+
+ng build --configuration production
+
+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
+
+
+1. PDF("link")
+2. Name
+3. Contact Number
+4. Email
+5. Paper Size
+6. Pages
+7. Copies
+8. Page Format (S/D)
+9. Colour
+
+
+TO DO IST
+
+Update column names same in both Ui and backend
+Need to push name email fields for new request

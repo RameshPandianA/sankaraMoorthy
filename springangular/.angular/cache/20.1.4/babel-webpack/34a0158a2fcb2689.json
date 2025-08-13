@@ -1,0 +1,1 @@
+{"ast":null,"code":"import { Home } from './home/home';\nimport { MultiPrint } from './multi-print/multi-print';\nexport const routes = [\n//   { path: '', redirectTo: 'home', pathMatch: 'full' },\n{\n  path: 'home',\n  component: Home\n}, {\n  path: 'multi',\n  component: MultiPrint\n}];","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}
